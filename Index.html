@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #ffd6e8;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ctext x='10' y='40' font-size='28'%3E🧸%3C/text%3E%3Ctext x='60' y='80' font-size='26'%3E💗%3C/text%3E%3Ctext x='30' y='100' font-size='24'%3E🌹%3C/text%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 140px 140px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.section {
+  display: none;
+  text-align: center;
+  padding: 20px;
+  background: rgba(255, 214, 232, 0.85);
+  border-radius: 20px;
+}
+
+.section.active {
+  display: block;
+}
+
+h1, h2, p {
+  color: #ff4d88;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  background-color: #ff4d88;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.envelope {
+  font-size: 80px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.message-box {
+  background-color: #fff0f6;
+  border: 2px solid #ff4d88;
+  border-radius: 15px;
+  padding: 15px;
+  margin-top: 20px;
+  max-height: 300px;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.options {
+  position: relative;
+  height: 120px;
+  margin-top: 30px;
+}
+
+#noBtn {
+  position: absolute;
+}
+
+.heart {
+  position: absolute;
+  font-size: 22px;
+  animation: float 2s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-120px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="section active" id="sec1">
+  <h1>Happy Valentine’s Day<br>my bestieeee, my everything ❤️💗</h1>
+  <button onclick="nextSection(1)">Next</button>
+</div>
+
+<div class="section" id="sec2">
+  <h2>Open this letter ✉️🧸</h2>
+  <div class="envelope" onclick="openLetter()">🐻💌🐻</div>
+
+  <div class="message-box" id="letter" style="display:none;">
+<p>
+Hey vanshika 💗,
+Happy valentine's day 💌 i know you are my bestie ❤️ my bestest friend but tu jaanti hai ki tu mere liye bestiee se bhi zyada hai ,,❤️ i have to say that love you yrr 😭❤️🤌 pata hai jab hum first time mille the ? PW per kya pata tha hum dono ko ek dusre ke baare me dono ek dure ke liye strangers the 😅 but slowly slowly humari friendship evolve hui best friend se bestest friend bane jo bass ek chhota sa bond tha wo littrealy kaafi bada bond ban gaya itna ki ek dusre ke bina reh nhi paate ,❤️🤌🫂 pahle telegram per baat kerte the fir instagram per baat kerne lage ❤️🤌. Apni dosti kamal ki hai yrr jo bond jo trust jo feelings ke liye dusre taras jaate hai wo apne pass hai 🤭❤️🤌 Ek baat kahu tu meri sabse fav person hai sabse zyada important you are my 1st priority after my parents 🫂❤️.jaanta hu aapko abhi tak wo feelings nhi aayi or samajh ta bhi hu akhir galati meri hai ❤️ lekin fir bhi me wait kerunga ❤️🤌 . Apne saare efforts dunga or haa end tak sath rahunga ❤️🧿🤌 .and Thank you so much for coming in my life 🤌🫂❤️ and thank you for respect my feelings and emotions 😭❤️ you are the best best best ❤️💗 I love you soo soo soo much vanshika ❤️, My bestie 🫂 ,Meri madam jii ❤️ and my Queen ❤️👑 . Or haaa meri Rasmalai 😂😋❤️🫂.
+</p>
+    <button onclick="nextSection(2)">Next</button>
+  </div>
+</div>
+
+<div class="section" id="sec3">
+  <h2>Will you be my Valentine? 🧸🌹</h2>
+  <div class="options">
+    <button onclick="yesClicked()">Yes 💗</button>
+    <button id="noBtn" onclick="moveNo()">No</button>
+  </div>
+</div>
+
+<div class="section" id="sec4">
+  <h2 style="background:#fff0f6;border:2px solid white;padding:20px;border-radius:15px;">
+    thankyou for choosing me i really love you and listen you age really special for me
+  </h2>
+  <button onclick="exitPage()">Exit</button>
+</div>
+
+<script>
+function nextSection(n) {
+  document.getElementById("sec"+n).classList.remove("active");
+  document.getElementById("sec"+(n+1)).classList.add("active");
+}
+
+function openLetter() {
+  document.getElementById("letter").style.display = "block";
+}
+
+function moveNo() {
+  const btn = document.getElementById("noBtn");
+  btn.style.left = Math.random()*200 + "px";
+  btn.style.top = Math.random()*80 + "px";
+}
+
+function yesClicked() {
+  for(let i=0;i<25;i++){
+    let heart = document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💗";
+    heart.style.left=Math.random()*window.innerWidth+"px";
+    heart.style.top="80%";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),2000);
+  }
+  nextSection(3);
+}
+
+function exitPage() {
+  window.location.href="about:blank";
+}
+</script>
+
+</body>
+</html>
